@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Member Accounting — ชมรมกรีฑาฤทธิยะวรรณาลัย</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600;700;900&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet"/>
+<style>
+:root{--dark:#06061a;--deep:#0d0d26;--card:#121232;--card2:#191940;--gold:#f5c518;--orange:#e05c00;--teal:#00c9a7;--purple:#7b6cf6;--red:#ff5f5f;--text:#eaeaf5;--muted:#8888aa;--border:rgba(255,255,255,0.07);}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--text);font-family:'Sarabun',sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:70px 20px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 65% 55% at 50% -5%,rgba(245,197,24,.14),transparent 62%),radial-gradient(ellipse 40% 40% at 85% 85%,rgba(0,201,167,.1),transparent 55%),radial-gradient(ellipse 38% 38% at 15% 75%,rgba(123,108,246,.09),transparent 55%);}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:52px 52px;-webkit-mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 15%,transparent 100%);mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,#000 15%,transparent 100%);}
+.lbadge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,197,24,.1);border:1px solid rgba(245,197,24,.3);border-radius:999px;padding:6px 20px;font-family:'Kanit',sans-serif;font-size:13px;color:var(--gold);margin-bottom:30px;position:relative;}
+.ldot{width:7px;height:7px;background:var(--gold);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.6);}}
+.hero h1{font-family:'Kanit',sans-serif;font-weight:900;font-size:clamp(2.6rem,6.5vw,5.8rem);line-height:1.05;position:relative;margin-bottom:14px;}
+.g1{background:linear-gradient(135deg,var(--gold),var(--orange));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hsub{font-family:'Kanit',sans-serif;font-size:clamp(1rem,2.3vw,1.4rem);color:var(--muted);max-width:600px;margin:0 auto 50px;font-weight:300;position:relative;}
+.hkpis{display:flex;gap:50px;justify-content:center;flex-wrap:wrap;position:relative;}
+.kn{font-family:'Kanit',sans-serif;font-weight:900;font-size:2.6rem;color:var(--gold);line-height:1;}
+.kl{font-size:12px;color:var(--muted);margin-top:5px;}
+.snav{position:sticky;top:0;z-index:100;background:rgba(6,6,26,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:11px 20px;}
+.snav-i{max-width:1100px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;}
+.snav-i::-webkit-scrollbar{display:none;}
+.sp{white-space:nowrap;padding:7px 18px;border-radius:999px;font-family:'Kanit',sans-serif;font-weight:600;font-size:13px;border:1px solid;text-decoration:none;transition:all .2s;}
+.py{background:rgba(245,197,24,.08);border-color:rgba(245,197,24,.28);color:var(--gold);}.py:hover{background:rgba(245,197,24,.2);}
+.pg{background:rgba(0,201,167,.08);border-color:rgba(0,201,167,.28);color:var(--teal);}.pg:hover{background:rgba(0,201,167,.2);}
+.pp{background:rgba(123,108,246,.08);border-color:rgba(123,108,246,.28);color:var(--purple);}.pp:hover{background:rgba(123,108,246,.2);}
+.po{background:rgba(224,92,0,.08);border-color:rgba(224,92,0,.28);color:#ff8c3a;}.po:hover{background:rgba(224,92,0,.2);}
+.wrap{max-width:1100px;margin:0 auto;padding:80px 20px;}
+.band{background:linear-gradient(160deg,#080822,#0d0d30);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:76px 20px;}
+.stag{display:inline-flex;align-items:center;gap:6px;font-family:'Kanit',sans-serif;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px;}
+.ty{color:var(--gold);}.tg{color:var(--teal);}.tp{color:var(--purple);}.to{color:#ff8c3a;}
+.stitle{font-family:'Kanit',sans-serif;font-weight:700;font-size:clamp(1.9rem,4.5vw,3.1rem);line-height:1.12;margin-bottom:10px;}
+.sdesc{color:var(--muted);max-width:600px;margin-bottom:56px;font-size:14px;}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;margin-bottom:76px;}
+.frow.r{direction:rtl;}.frow.r>*{direction:ltr;}
+@media(max-width:740px){.frow,.frow.r{grid-template-columns:1fr;direction:ltr;gap:28px;margin-bottom:48px;}}
+.ft h3{font-family:'Kanit',sans-serif;font-weight:700;font-size:1.5rem;margin-bottom:10px;}
+.ft p{color:var(--muted);font-size:13.5px;margin-bottom:18px;line-height:1.75;}
+.fl{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.fl li{display:flex;align-items:flex-start;gap:10px;font-size:13.5px;}
+.fl li::before{content:'✓';flex-shrink:0;width:20px;height:20px;background:rgba(0,201,167,.15);color:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;margin-top:3px;}
+.fl li b{color:var(--text);}
+.mock{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.45);}
+.mb{background:var(--deep);padding:10px 16px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);}
+.md{width:11px;height:11px;border-radius:50%;}
+.mt2{font-size:12px;color:var(--muted);margin-left:8px;font-family:'Kanit',sans-serif;}
+.mbody{padding:20px;}
+.sc2{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px;}
+.sc{background:var(--card2);border-radius:12px;padding:13px;border:1px solid var(--border);}
+.scv{font-family:'Kanit',sans-serif;font-weight:700;font-size:1.35rem;margin-bottom:2px;}
+.scl{font-size:11px;color:var(--muted);}
+.cy{color:var(--gold);}.cg{color:var(--teal);}.cr{color:var(--red);}.cp{color:var(--purple);}.co{color:#ff8c3a;}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.tbl th{padding:7px 10px;text-align:left;color:var(--muted);font-family:'Kanit',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border);}
+.tbl td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.04);}
+.tbl tr:last-child td{border-bottom:none;}
+.chip{display:inline-block;padding:2px 9px;border-radius:999px;font-size:10px;font-family:'Kanit',sans-serif;font-weight:600;}
+.chg{background:rgba(0,201,167,.14);color:var(--teal);}.chy{background:rgba(245,197,24,.14);color:var(--gold);}.chr{background:rgba(255,95,95,.14);color:var(--red);}.chp{background:rgba(123,108,246,.14);color:var(--purple);}
+.ar{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;}
+.ar:last-child{border-bottom:none;}
+.an{flex:1;}.anl{font-weight:600;font-size:12px;}.ans{font-size:10px;color:var(--muted);}
+.adt{font-size:10px;color:var(--muted);}
+.ba{display:flex;gap:5px;}
+.bta{padding:3px 10px;border-radius:6px;font-size:10px;font-family:'Kanit',sans-serif;font-weight:600;border:none;cursor:default;background:rgba(0,201,167,.18);color:var(--teal);}
+.btr{padding:3px 10px;border-radius:6px;font-size:10px;font-family:'Kanit',sans-serif;font-weight:600;border:none;cursor:default;background:rgba(255,95,95,.14);color:var(--red);}
+.lr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.lr:last-child{border-bottom:none;}
+.lrk{width:28px;text-align:center;font-size:1.15rem;}
+.lav{width:33px;height:33px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.li{flex:1;}.ln{font-family:'Kanit',sans-serif;font-weight:600;font-size:12px;}.ls{font-size:10px;color:var(--muted);}
+.ltm{font-family:'Kanit',sans-serif;font-weight:700;font-size:13px;color:var(--teal);}
+.sr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.04);font-size:12px;}
+.sr:last-child{border-bottom:none;}
+.sd{width:48px;font-family:'Kanit',sans-serif;font-weight:600;font-size:11px;color:var(--muted);}
+.st{font-family:'Kanit',sans-serif;font-weight:700;font-size:13px;flex:1;}
+.chart{display:flex;align-items:flex-end;gap:5px;height:75px;padding-top:8px;}
+.cb{flex:1;border-radius:4px 4px 0 0;background:rgba(0,201,167,.22);}
+.cb.hi{background:rgba(0,201,167,.65);}
+.cxl{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:4px;}
+.spost{background:var(--card2);border-radius:10px;padding:12px;margin-bottom:10px;}
+.spost:last-child{margin-bottom:0;}
+.sphd{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.spav2{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0;}
+.spn{font-size:12px;font-weight:600;}.spt{font-size:10px;color:var(--muted);}
+.sptxt{font-size:12px;margin-bottom:8px;}
+.spack{display:flex;gap:14px;}
+.spact{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;}
+.spact.lkd{color:var(--red);}
+.notif{background:rgba(245,197,24,.07);border:1px solid rgba(245,197,24,.18);border-radius:8px;padding:8px 12px;margin-bottom:7px;display:flex;align-items:flex-start;gap:8px;font-size:11px;}
+.ndot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex-shrink:0;margin-top:3px;}
+.notif.rd{background:rgba(255,255,255,.03);border-color:var(--border);}
+.notif.rd .ndot{background:var(--muted);}
+.flow{display:flex;justify-content:center;flex-wrap:wrap;}
+.fs{text-align:center;padding:0 18px;flex:1;min-width:130px;max-width:185px;position:relative;}
+.fs:not(:last-child)::after{content:'→';position:absolute;right:-4px;top:19px;color:var(--muted);font-size:1.2rem;}
+.fn{width:42px;height:42px;border-radius:50%;background:rgba(245,197,24,.12);border:2px solid rgba(245,197,24,.32);color:var(--gold);font-family:'Kanit',sans-serif;font-weight:700;font-size:1rem;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;}
+.fl2{font-family:'Kanit',sans-serif;font-weight:600;font-size:12px;margin-bottom:3px;}
+.fsub{font-size:11px;color:var(--muted);}
+@media(max-width:580px){.fs:not(:last-child)::after{display:none;}.flow{gap:18px;}}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:16px;}
+.mc{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px 22px;transition:border-color .2s,transform .2s;}
+.mc:hover{border-color:rgba(255,255,255,.14);transform:translateY(-2px);}
+.mci{font-size:1.6rem;margin-bottom:10px;}
+.mct{font-family:'Kanit',sans-serif;font-weight:600;font-size:.95rem;margin-bottom:6px;color:#fff;}
+.mcd{font-size:13px;color:var(--muted);line-height:1.65;}
+.sfeat{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;}
+.sfx{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;text-align:center;}
+.sfxi{font-size:1.8rem;margin-bottom:10px;}
+.sfxt{font-family:'Kanit',sans-serif;font-weight:600;font-size:.9rem;margin-bottom:6px;color:#fff;}
+.sfxd{font-size:12px;color:var(--muted);line-height:1.6;}
+.cbox{border-radius:14px;padding:22px 26px;display:flex;gap:16px;align-items:flex-start;margin-top:24px;}
+.cby{background:rgba(245,197,24,.07);border:1px solid rgba(245,197,24,.2);}
+.cbg{background:rgba(0,201,167,.07);border:1px solid rgba(0,201,167,.2);}
+.cbp{background:rgba(123,108,246,.07);border:1px solid rgba(123,108,246,.2);}
+.cbi{font-size:1.8rem;flex-shrink:0;}
+.cbod h4{font-family:'Kanit',sans-serif;font-weight:600;font-size:.95rem;margin-bottom:5px;}
+.cbod p{font-size:13px;color:var(--muted);line-height:1.65;}
+.footer{text-align:center;padding:52px 20px;border-top:1px solid var(--border);color:var(--muted);font-size:13px;}
+.inp-m{background:rgba(255,255,255,.06);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:11px;color:var(--muted);flex:1;}
+.btn-m{background:rgba(123,108,246,.18);color:var(--purple);border:none;border-radius:8px;padding:5px 12px;font-size:11px;font-family:'Kanit';font-weight:600;cursor:default;}
+.trow2{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0;}
+.tdemo{flex:1;min-width:52px;height:40px;border-radius:8px;}
+.tdname{font-size:9px;text-align:center;color:var(--muted);margin-top:3px;font-family:'Kanit';}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="grid"></div>
+  <div class="lbadge"><div class="ldot"></div>🏃 Sport Club Management System</div>
+  <h1><span class="g1">Member Accounting</span><br/>ชมรมกรีฑาฤทธิยะวรรณาลัย</h1>
+  <p class="hsub">ระบบบริหารชมรมกรีฑาฤทธิยะวรรณาลัย — บัญชี สมาชิก สถิติ Leaderboard และ Social Profile</p>
+  <div class="hkpis">
+    <div><div class="kn">2</div><div class="kl">ระดับผู้ใช้งาน</div></div>
+    <div><div class="kn">20+</div><div class="kl">ฟีเจอร์หลัก</div></div>
+    <div><div class="kn">11</div><div class="kl">ระยะวิ่ง</div></div>
+    <div><div class="kn">10</div><div class="kl">Theme โปรไฟล์</div></div>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav class="snav">
+  <div class="snav-i">
+    <a href="#admin" class="sp py">👑 Admin</a>
+    <a href="#member" class="sp pg">🌟 สมาชิก</a>
+    <a href="#social" class="sp pp">📸 Social Profile</a>
+    <a href="#leaderboard" class="sp pg">🏆 Leaderboard</a>
+    <a href="#stats" class="sp py">📊 สถิติวิ่ง</a>
+    <a href="#security" class="sp po">🔒 ความปลอดภัย</a>
+  </div>
+</nav>
+
+<!-- ════ ADMIN ════ -->
+<section id="admin">
+<div class="wrap">
+  <div class="stag ty">⚡ สำหรับผู้ดูแลระบบ (Admin)</div>
+  <h2 class="stitle">ควบคุมทุกอย่าง<br/>จากแดชบอร์ดเดียว</h2>
+  <p class="sdesc">เครื่องมือครบครันสำหรับบริหารสมาชิก จัดการบัญชี อนุมัติรายการ ส่งรายงานอีเมล และติดตามทุกกิจกรรม</p>
+
+  <!-- Dashboard -->
+  <div class="frow">
+    <div class="ft">
+      <div class="stag ty" style="margin-bottom:8px">📊 Dashboard</div>
+      <h3>ภาพรวมระบบ Real-time</h3>
+      <p>เปิดมาเห็นทุกอย่างทันที — จำนวนสมาชิก ยอดเงินรวม รายการรออนุมัติ และการแจ้งเตือนสำคัญ</p>
+      <ul class="fl">
+        <li><b>จำนวนสมาชิก + โปรไฟล์</b> แบบ Real-time</li>
+        <li><b>ยอด Balance รวม</b>ทั้งระบบ</li>
+        <li><b>รายการสลิปรออนุมัติ</b> พร้อม Counter</li>
+        <li><b>แจ้งเตือนวันหมดอายุ Hosting</b> ล่วงหน้า</li>
+		<li><b>เนื่องจากเราใช้ฟรี Hosting ซึ่งต้องต่ออายุทุกเดือน ในอนาคตเราอาจปรับเป็นชำระบริการ Hosting เป็นรายปีก็ได้</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mb"><div class="md" style="background:#ff5f57"></div><div class="md" style="background:#febc2e"></div><div class="md" style="background:#28c840"></div><span class="mt2">Admin Dashboard</span></div>
+      <div class="mbody">
+        <div class="sc2">
+          <div class="sc"><div class="scv cy">24</div><div class="scl">👥 สมาชิกทั้งหมด</div></div>
+          <div class="sc"><div class="scv cg">฿48,200</div><div class="scl">💰 ยอด Balance รวม</div></div>
+          <div class="sc"><div class="scv cr">3</div><div class="scl">🕐 สลิปรออนุมัติ</div></div>
+          <div class="sc"><div class="scv cp">7</div><div class="scl">📋 Approval Pending</div></div>
+        </div>
+        <div style="background:rgba(245,197,24,.08);border:1px solid rgba(245,197,24,.22);border-radius:9px;padding:9px 13px;font-size:11px;color:var(--gold);display:flex;gap:8px;margin-bottom:10px;">
+          <span>⚠️</span><span>Hosting หมดอายุใน <b>12 วัน</b> — กรุณาต่ออายุ Hosting</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <div style="flex:1;background:var(--card2);border-radius:9px;padding:8px 10px;text-align:center;"><div class="cy" style="font-size:1rem;font-weight:700;font-family:'Kanit'">5</div><div style="color:var(--muted);font-size:10px;">สมาชิกใหม่เดือนนี้</div></div>
+          <div style="flex:1;background:var(--card2);border-radius:9px;padding:8px 10px;text-align:center;"><div class="co" style="font-size:1rem;font-weight:700;font-family:'Kanit'">2</div><div style="color:var(--muted);font-size:10px;">หยุดพัก/ลาออก</div></div>
+          <div style="flex:1;background:var(--card2);border-radius:9px;padding:8px 10px;text-align:center;"><div class="cg" style="font-size:1rem;font-weight:700;font-family:'Kanit'">฿1,200</div><div style="color:var(--muted);font-size:10px;">รายจ่ายเดือนนี้</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Approval Queue -->
+  <div class="frow r">
+    <div class="ft">
+      <div class="stag ty" style="margin-bottom:8px">✅ Approval Queue</div>
+      <h3>อนุมัติทุกอย่างในหน้าเดียว</h3>
+      <p>รวมรายการรออนุมัติทุกประเภทไว้ในที่เดียว ไม่ต้องสลับหน้า</p>
+      <ul class="fl">
+        <li><b>อนุมัติการสมัครสมาชิกใหม่</b> — เห็นชื่อ/เบอร์โทร</li>
+        <li><b>ตรวจสอบและอนุมัติสลิปชำระเงิน</b></li>
+        <li><b>อนุมัติคำขอ Reset รหัสผ่าน</b></li>
+        <li>กดอนุมัติ / ปฏิเสธในคลิกเดียว</li>
+        <li>ยอด Balance อัพเดทอัตโนมัติหลังอนุมัติ</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mb"><div class="md" style="background:#ff5f57"></div><div class="md" style="background:#febc2e"></div><div class="md" style="background:#28c840"></div><span class="mt2">Approval Queue <span style="background:rgba(255,95,95,.25);color:var(--red);border-radius:999px;padding:1px 7px;font-size:10px;margin-left:4px;">3 รายการ</span></span></div>
+      <div class="mbody">
+        <div class="ar"><span class="chip chg" style="flex-shrink:0">สมัครสมาชิก</span><div class="an"><div class="anl">น้องใหม่ ทองดี</div><div class="ans">083-xxx-xxxx</div></div><span class="adt">วันนี้</span><div class="ba"><button class="bta">✓ อนุมัติ</button><button class="btr">✕ ปฏิเสธ</button></div></div>
+        <div class="ar"><span class="chip chy" style="flex-shrink:0">สลิป ฿600</span><div class="an"><div class="anl">น้องเพชร</div><div class="ans">ค่าสมาชิก 2 เดือน</div></div><span class="adt">เมื่อวาน</span><div class="ba"><button class="bta">✓ อนุมัติ</button><button class="btr">✕ ปฏิเสธ</button></div></div>
+        <div class="ar"><span class="chip chp" style="flex-shrink:0">Reset รหัส</span><div class="an"><div class="anl">น้องฟ้า</div><div class="ans">ลืมรหัสผ่าน</div></div><span class="adt">2 วันก่อน</span><div class="ba"><button class="bta">✓ อนุมัติ</button><button class="btr">✕ ปฏิเสธ</button></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Monthly Summary -->
+  <div class="frow">
+    <div class="ft">
+      <div class="stag ty" style="margin-bottom:8px">📅 Monthly Summary</div>
+      <h3>สรุปรายเดือนแบบตาราง</h3>
+      <p>เห็นชัดว่าใครจ่ายแล้ว ใครค้าง แต่ละรายการเท่าไหร่</p>
+      <ul class="fl">
+        <li><b>ยอดต้องชำระ vs ยอดชำระแล้ว</b></li>
+        <li><b>เปอร์เซ็นต์การชำระ</b>ของแต่ละสมาชิก</li>
+        <li><b>ยอดรวมรายคอลัมน์</b> และ Grand Total</li>
+        <li>กรองตามเดือน/ปีได้อิสระ</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mb"><div class="md" style="background:#ff5f57"></div><div class="md" style="background:#febc2e"></div><div class="md" style="background:#28c840"></div><span class="mt2">สรุปรายเดือน — มีนาคม 2568</span></div>
+      <div class="mbody" style="overflow-x:auto;">
+        <table class="tbl">
+          <thead><tr><th>ชื่อ</th><th>ค่าสมาชิก</th><th>ค่าเสื้อ</th><th>จ่ายแล้ว</th><th>%</th></tr></thead>
+          <tbody>
+            <tr><td style="font-weight:600">น้องเพชร</td><td><span class="chip chg">✓ 300</span></td><td><span class="chip chg">✓ 450</span></td><td class="cg" style="font-weight:700">750</td><td><span class="chip chg">100%</span></td></tr>
+            <tr><td style="font-weight:600">น้องฟ้า</td><td><span class="chip chg">✓ 300</span></td><td><span class="chip chr">✗ 450</span></td><td class="cy" style="font-weight:700">300</td><td><span class="chip chy">40%</span></td></tr>
+            <tr><td style="font-weight:600">น้องพลอย</td><td><span class="chip chr">✗ 300</span></td><td>—</td><td class="cr" style="font-weight:700">0</td><td><span class="chip chr">0%</span></td></tr>
+            <tr style="border-top:1px solid var(--border)"><td style="font-weight:700;font-family:'Kanit'">รวมทั้งหมด</td><td></td><td></td><td class="cy" style="font-weight:700">1,050</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mini cards -->
+  <div class="mgrid" style="margin-bottom:36px">
+    <div class="mc"><div class="mci">🕵️</div><div class="mct">Impersonate Mode</div><div class="mcd">Admin สวมตัวตนสมาชิก ดู UI ในมุมมองสมาชิกคนนั้นได้ทันที มีแบนเนอร์ลอยกลับ Admin ตลอดเวลา</div></div>
+    <div class="mc"><div class="mci">📧</div><div class="mct">ส่งอีเมลรายวัน (.xlsx)</div><div class="mcd">กด 1 ปุ่ม สร้าง Excel สรุปบัญชีแล้วส่งทางอีเมลทันที รองรับ CC หลายที่อยู่</div></div>
+    <div class="mc"><div class="mci">⏪</div><div class="mct">กรอกข้อมูลย้อนหลัง</div><div class="mcd">เพิ่มรายการชำระย้อนหลังได้ เลือกวันที่เอง บันทึก Approved ทันที</div></div>
+    <div class="mc"><div class="mci">💸</div><div class="mct">รายจ่ายพร้อมใบเสร็จ</div><div class="mcd">บันทึกรายจ่ายสโมสร แนบรูปใบเสร็จได้ ดูประวัติ 20 รายการล่าสุด</div></div>
+    <div class="mc"><div class="mci">🛍️</div><div class="mct">จัดการสินค้าหรือค่าใช้จ่าย & ออเดอร์</div><div class="mcd">สร้างสินค้าหรือค่าใช้จ่าย กำหนดราคา ดูสถานะออเดอร์ Success / Pending / Close</div></div>
+    <div class="mc"><div class="mci">📋</div><div class="mct">Activity Log ครบถ้วน</div><div class="mcd">บันทึกทุก Action ในระบบ ดูในหน้าเว็บหรือ Download .txt ตรวจสอบย้อนหลัง</div></div>
+    <div class="mc"><div class="mci">👥</div><div class="mct">จัดการสถานะสมาชิก</div><div class="mcd">เปลี่ยนสถานะ ปกติ / หยุดพัก / ลาออก Reset Balance และ Reset รหัสผ่าน</div></div>
+    <div class="mc"><div class="mci">⚙️</div><div class="mct">ตั้งค่าระบบ</div><div class="mcd">กำหนดวันชำระ Hosting วันทดลองฟรีสมาชิกใหม่ วันตัดรอบบัญชี</div></div>
+  </div>
+  <div class="cbox cby"><div class="cbi">💡</div><div class="cbod"><h4>ทำไม Admin ถึงชอบระบบนี้?</h4><p>ไม่ต้องใช้ Excel ติดตามด้วยมืออีกต่อไป — ทุกอย่างอัตโนมัติตั้งแต่ตรวจสลิป ไปจนถึงส่งรายงานอีเมล ประหยัดเวลาหลายชั่วโมงต่อสัปดาห์</p></div></div>
+</div>
+</section>
+
+<!-- FLOW -->
+<div class="band">
+  <div style="max-width:1100px;margin:0 auto;padding:0 20px;">
+    <div class="stag ty" style="justify-content:center;display:flex;margin-bottom:12px">💳 ขั้นตอนการชำระเงิน</div>
+    <h2 class="stitle" style="text-align:center;margin-bottom:40px">ชำระง่าย ตรวจสอบชัด</h2>
+    <div class="flow">
+      <div class="fs"><div class="fn">1</div><div class="fl2">สมาชิกโอนเงิน</div><div class="fsub">ตามใบแจ้งชำระ</div></div>
+      <div class="fs"><div class="fn">2</div><div class="fl2">Upload สลิป</div><div class="fsub">ผ่านเว็บ/มือถือ</div></div>
+      <div class="fs"><div class="fn">3</div><div class="fl2">Admin รับแจ้ง</div><div class="fsub">เห็นใน Queue ทันที</div></div>
+      <div class="fs"><div class="fn">4</div><div class="fl2">ตรวจสอบ</div><div class="fsub">กดอนุมัติ / ปฏิเสธ</div></div>
+      <div class="fs"><div class="fn">5</div><div class="fl2">ยอดอัพเดท</div><div class="fsub">สมาชิกเห็นทันที</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ MEMBER ════ -->
+<section id="member">
+<div class="wrap">
+  <div class="stag tg">🌟 Member Portal</div>
+  <h2 class="stitle">ทุกอย่างที่สมาชิกต้องการ<br/>ในที่เดียว</h2>
+  <p class="sdesc">ติดตามบัญชี อัพโหลดสลิป ดูสถิติ แข่ง Leaderboard และแสดงตัวตนผ่าน Social Profile</p>
+
+  <div class="frow">
+    <div class="ft">
+      <div class="stag tg" style="margin-bottom:8px">🏠 Dashboard + Upload สลิป</div>
+      <h3>เช็คยอด ชำระเงิน<br/>ไม่ต้องถามอีกต่อไป</h3>
+      <p>เปิดมาเห็นยอดคงเหลือ รายการที่ต้องชำระ และสถานะสลิปทั้งหมด</p>
+      <ul class="fl">
+        <li><b>ยอด Balance ปัจจุบัน</b> (+ ล่วงหน้า / − ค้างจ่าย)</li>
+        <li><b>รายการที่ต้องชำระ</b>พร้อมยอดเงิน</li>
+        <li><b>สถานะสลิป</b>: Pending / Approved / Rejected</li>
+        <li><b>Upload สลิป</b>จากมือถือหรือคอมพิวเตอร์</li>
+        <li>ไม่ต้องส่งสลิปทาง LINE อีกต่อไป</li>
+        <li><b>สรุปบัญชีย้อนหลัง</b>แยกตามเดือน</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mb"><div class="md" style="background:#ff5f57"></div><div class="md" style="background:#febc2e"></div><div class="md" style="background:#28c840"></div><span class="mt2">หน้าหลัก — น้องเพชร</span></div>
+      <div class="mbody">
+        <div class="sc2"><div class="sc"><div class="scv cg">+฿450</div><div class="scl">💰 ยอดล่วงหน้า</div></div><div class="sc"><div class="scv cy">฿300</div><div class="scl">📌 ต้องชำระเดือนนี้</div></div></div>
+        <table class="tbl" style="margin-bottom:12px">
+          <thead><tr><th>รายการ</th><th>จำนวน</th><th>สถานะ</th></tr></thead>
+          <tbody>
+            <tr><td>ค่าสมาชิก มี.ค.</td><td>฿300</td><td><span class="chip chg">✓ ชำระแล้ว</span></td></tr>
+            <tr><td>ค่าเสื้อสโมสร</td><td>฿450</td><td><span class="chip chy">⏳ รออนุมัติ</span></td></tr>
+            <tr><td>ค่าสมาชิก เม.ย.</td><td>฿300</td><td><span class="chip chr">✗ ยังไม่ชำระ</span></td></tr>
+          </tbody>
+        </table>
+        <div style="background:rgba(0,201,167,.08);border:1px solid rgba(0,201,167,.2);border-radius:9px;padding:9px 13px;font-size:11px;color:var(--teal);display:flex;gap:8px;cursor:default;">
+          <span>📤</span><span>อัพโหลดสลิปเพื่อชำระ ค่าสมาชิก เม.ย.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════ SOCIAL PROFILE ════ -->
+<section id="social">
+<div class="band">
+<div style="max-width:1100px;margin:0 auto;padding:0 20px;">
+  <div class="stag tp">📸 Social Profile</div>
+  <h2 class="stitle">โปรไฟล์นักกีฬา<br/>ที่ปรับแต่งได้เต็มที่</h2>
+  <p class="sdesc" style="margin-bottom:56px">มีหน้าเพจส่วนตัวเหมือนโซเชียลมีเดีย — 10 Theme + Custom สี, ผนังโพส, Like, Comment, Notification ครบ</p>
+
+  <!-- Theme System -->
+  <div class="frow">
+    <div class="ft">
+      <div class="stag tp" style="margin-bottom:8px">🎨 ระบบ Theme & ปรับแต่งหน้า</div>
+      <h3>10 Theme Preset<br/>+ Custom สีได้เอง</h3>
+      <p>ทำให้โปรไฟล์เป็นตัวเอง — เลือก Theme สำเร็จรูปหรือออกแบบสีเองได้ทุก Element</p>
+      <ul class="fl">
+        <li><b>10 Theme Preset:</b> 🌙Midnight · 🌅Sunset · 🌊Ocean · 🌲Forest · 🌸Cherry · 🚀Space Neon · ✨Golden · 🌌Aurora · ⬜Minimal · 📜Retro</li>
+        <li><b>Custom Theme:</b> กำหนดสี Header Gradient, Accent, Card, Text, Background ได้เอง</li>
+        <li><b>Upload รูป Avatar</b> — ระบบ compress อัตโนมัติ ≤ 20KB</li>
+        <li><b>Upload รูป Header</b> แบนเนอร์บนสุด หรือเลือก <b>สี Gradient</b> แทน</li>
+        <li>แสดงชื่อ, ชื่อเล่น, นามแฝง, อายุ, เพศ, โรงเรียน, ความเชี่ยวชาญ</li>
+        <li>Badge <b>⭐ เพิ่งอัพเดท</b> สำหรับสมาชิก Active ใน 7 วัน</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mb"><div class="md" style="background:#ff5f57"></div><div class="md" style="background:#febc2e"></div><div class="md" style="background:#28c840"></div><span class="mt2">เลือก Theme โปรไฟล์</span></div>
+      <div class="mbody">
+        <div style="font-size:11px;color:var(--muted);margin-bottom:6px">🎨 10 Theme Preset</div>
+        <div class="trow2">
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#0d0d2b,#1a1a4e);border:2px solid var(--purple)"></div><div class="tdname">🌙 Midnight</div></div>
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#ff6b35,#f7c948)"></div><div class="tdname">🌅 Sunset</div></div>
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#006994,#00b4d8)"></div><div class="tdname">🌊 Ocean</div></div>
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#1b4332,#40916c)"></div><div class="tdname">🌲 Forest</div></div>
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#ff85a1,#ffc8dd)"></div><div class="tdname">🌸 Cherry</div></div>
+        </div>
+        <div class="trow2">
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#000,#1a0533)"></div><div class="tdname">🚀 Space</div></div>
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#1c1c1c,#3d2b1f)"></div><div class="tdname">✨ Golden</div></div>
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#0a3d2e,#1a6b5a)"></div><div class="tdname">🌌 Aurora</div></div>
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#212529,#495057)"></div><div class="tdname">⬜ Minimal</div></div>
+          <div style="text-align:center;flex:1;min-width:52px"><div class="tdemo" style="background:linear-gradient(135deg,#5c3a1e,#8b5e3c)"></div><div class="tdname">📜 Retro</div></div>
+        </div>
+        <div style="margin-top:12px;background:rgba(123,108,246,.08);border:1px solid rgba(123,108,246,.2);border-radius:9px;padding:9px 12px;">
+          <div style="color:var(--purple);font-weight:600;font-size:11px;margin-bottom:6px;">🎨 Custom Theme — กำหนดสีเอง</div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div style="text-align:center"><div style="width:26px;height:26px;border-radius:6px;background:#6c63ff;margin:0 auto;"></div><div style="font-size:9px;color:var(--muted);margin-top:2px">Header</div></div>
+            <div style="text-align:center"><div style="width:26px;height:26px;border-radius:6px;background:#ff6b6b;margin:0 auto;"></div><div style="font-size:9px;color:var(--muted);margin-top:2px">Accent</div></div>
+            <div style="text-align:center"><div style="width:26px;height:26px;border-radius:6px;background:#1e2a3a;margin:0 auto;"></div><div style="font-size:9px;color:var(--muted);margin-top:2px">Card</div></div>
+            <div style="text-align:center"><div style="width:26px;height:26px;border-radius:6px;background:#e8eaf6;margin:0 auto;"></div><div style="font-size:9px;color:var(--muted);margin-top:2px">Text</div></div>
+            <div style="text-align:center"><div style="width:26px;height:26px;border-radius:6px;background:#0d1117;margin:0 auto;"></div><div style="font-size:9px;color:var(--muted);margin-top:2px">BG</div></div>
+            <div style="font-size:11px;color:var(--muted);margin-left:4px">+ Font</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wall + Like/Comment -->
+  <div class="frow r">
+    <div class="ft">
+      <div class="stag tp" style="margin-bottom:8px">📝 ผนังโพส (Wall)</div>
+      <h3>โพส Like Comment<br/>เหมือนโซเชียลมีเดีย</h3>
+      <p>ทุกคนในสโมสรสามารถโพสบนผนังของกันและกัน สร้างความสัมพันธ์ในทีม</p>
+      <ul class="fl">
+        <li><b>โพสข้อความ + รูปภาพ</b>บนผนัง</li>
+        <li><b>เพื่อนสมาชิกทุกคน</b>โพสบนผนังเราได้</li>
+        <li>กด <b>❤️ Like</b> — 1 คน 1 ครั้งต่อโพส (กดซ้ำ = ยกเลิก)</li>
+        <li><b>💬 Comment</b>ได้ไม่จำกัด</li>
+        <li><b>ลบโพสและ Comment</b>ของตัวเองได้ตลอด</li>
+        <li>เจ้าของโปรไฟล์<b>ลบโพสใครก็ได้</b>บนผนังตัวเอง</li>
+        <li>จำกัด <b>20 โพส</b> — โพสเก่าสุดลบอัตโนมัติเมื่อเกิน</li>
+        <li>รูปถูก <b>compress ≤ 20KB</b>อัตโนมัติ ประหยัด Space</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mb"><div class="md" style="background:#ff5f57"></div><div class="md" style="background:#febc2e"></div><div class="md" style="background:#28c840"></div><span class="mt2">Social Profile — น้องเพชร</span></div>
+      <div class="mbody" style="padding:0;overflow:hidden;">
+        <div style="background:linear-gradient(135deg,#0d0d2b,#1a1a4e);height:65px;position:relative;">
+          <div style="width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--orange));display:flex;align-items:center;justify-content:center;font-size:1.2rem;border:3px solid var(--card);position:absolute;bottom:-22px;left:16px;">💎</div>
+        </div>
+        <div style="padding:0 16px 14px">
+          <div style="font-family:'Kanit';font-weight:700;font-size:1rem;margin-top:30px;margin-bottom:2px;">น้องเพชร <span style="font-size:9px;background:rgba(245,197,24,.15);color:var(--gold);padding:1px 7px;border-radius:999px;">⭐ เพิ่งอัพเดท</span></div>
+          <div style="font-size:12px;color:var(--muted);margin-bottom:12px;">🏫 โรงเรียน ก. &nbsp;⚡ สปรินต์ &nbsp;📅 14 ปี</div>
+          <div class="spost">
+            <div class="sphd"><div class="spav2" style="background:linear-gradient(135deg,var(--teal),#0075ff);">🌟</div><div><div class="spn">น้องฟ้า</div><div class="spt">1 ชั่วโมงที่แล้ว</div></div></div>
+            <div class="sptxt">เชียร์น้องเพชร! ต้องทำลาย PB คราวหน้า 💪🔥</div>
+            <div class="spack"><span class="spact lkd">❤️ 4</span><span class="spact">💬 2</span></div>
+            <div style="background:rgba(255,255,255,.04);border-radius:6px;padding:5px 8px;margin-top:7px;font-size:11px;"><b style="font-size:11px">น้องเพชร:</b> ขอบคุณนะ!! 🥰</div>
+            <div style="display:flex;gap:6px;margin-top:8px;"><div class="inp-m">แสดงความคิดเห็น...</div><button class="btn-m">ส่ง</button></div>
+          </div>
+          <div class="spost">
+            <div class="sphd"><div class="spav2" style="background:linear-gradient(135deg,var(--gold),var(--orange));">💎</div><div><div class="spn">น้องเพชร <span style="background:rgba(0,201,167,.12);color:var(--teal);padding:1px 5px;border-radius:4px;font-size:9px">เจ้าของ</span></div><div class="spt">เมื่อวาน</div></div></div>
+            <div class="sptxt">วันนี้ซ้อม 400m เวลาดีมาก! ตื่นเต้นมาก 🏃‍♀️</div>
+            <div class="spack"><span class="spact lkd">❤️ 8</span><span class="spact">💬 3</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification -->
+  <div class="frow">
+    <div class="ft">
+      <div class="stag tp" style="margin-bottom:8px">🔔 ระบบแจ้งเตือน Notification</div>
+      <h3>รู้ทุกความเคลื่อนไหว<br/>บนโปรไฟล์ตัวเอง</h3>
+      <p>ไม่พลาดทุกกิจกรรม — มี Badge แสดงจำนวนยังไม่ได้อ่านตลอดเวลา</p>
+      <ul class="fl">
+        <li>แจ้งเตือนเมื่อมีคน <b>❤️ Like โพส</b></li>
+        <li>แจ้งเตือนเมื่อมีคน <b>💬 Comment</b></li>
+        <li>แจ้งเตือนเมื่อมีคน <b>📝 โพสบนผนัง</b></li>
+        <li><b>Badge</b> แสดงจำนวนยังไม่ได้อ่าน</li>
+        <li>กด <b>อ่านแล้ว</b> ทีละรายการหรือทั้งหมด</li>
+        <li>เก็บ <b>30 รายการล่าสุด</b></li>
+        <li><b>เจ้าของโปรไฟล์เท่านั้น</b>ที่เห็น Notification ของตัวเอง</li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mb"><div class="md" style="background:#ff5f57"></div><div class="md" style="background:#febc2e"></div><div class="md" style="background:#28c840"></div><span class="mt2">🔔 การแจ้งเตือน <span style="background:rgba(255,95,95,.25);color:var(--red);border-radius:999px;padding:1px 7px;font-size:10px;margin-left:4px;">3 ใหม่</span></span></div>
+      <div class="mbody">
+        <div class="notif"><div class="ndot"></div><div><span style="font-weight:600">น้องฟ้า</span> กดถูกใจโพสของคุณ ❤️<div style="font-size:10px;color:var(--muted);margin-top:2px">5 นาทีที่แล้ว</div></div></div>
+        <div class="notif"><div class="ndot"></div><div><span style="font-weight:600">น้องพลอย</span> คอมเม้นท์: "เก่งมากเลย! 👏"<div style="font-size:10px;color:var(--muted);margin-top:2px">1 ชั่วโมงที่แล้ว</div></div></div>
+        <div class="notif"><div class="ndot"></div><div><span style="font-weight:600">น้องเก่ง</span> โพสบนผนังของคุณ 📝<div style="font-size:10px;color:var(--muted);margin-top:2px">3 ชั่วโมงที่แล้ว</div></div></div>
+        <div class="notif rd"><div class="ndot"></div><div><span style="font-weight:600">น้องแก้ว</span> กดถูกใจโพส ❤️<div style="font-size:10px;color:var(--muted);margin-top:2px">เมื่อวาน — อ่านแล้ว</div></div></div>
+        <button style="width:100%;margin-top:10px;background:rgba(123,108,246,.1);color:var(--purple);border:1px solid rgba(123,108,246,.22);border-radius:9px;padding:8px;font-family:'Kanit';font-size:12px;font-weight:600;cursor:default;">✓ ทำเครื่องหมายอ่านแล้วทั้งหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="cbox cbp"><div class="cbi">🌟</div><div class="cbod"><h4>ทำไม Social Profile ถึงน่าสนใจ?</h4><p>ไม่ใช่แค่ระบบบัญชี แต่เป็นพื้นที่โซเชียลของนักกีฬา มีตัวตน มีโปรไฟล์เป็นของตัวเอง เชียร์กัน กดไลก์กัน สร้าง Community ที่แข็งแกร่งในสโมสร</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- ════ LEADERBOARD ════ -->
+<section id="leaderboard">
+<div class="wrap">
+  <div class="stag tg">🏆 Leaderboard</div>
+  <h2 class="stitle">แข่งขัน สนุก<br/>มีแรงจูงใจทุกเดือน</h2>
+  <p class="sdesc">กระดานผู้นำแบ่งตามกลุ่มอายุ ทุกคนมีโอกาส Top 3 ของกลุ่มตัวเอง</p>
+
+  <div class="frow r">
+    <div class="ft">
+      <ul class="fl">
+        <li>แบ่งกลุ่มอายุ: <b>0-12 / 13-15 / 16-18 ปี</b> + ทุกกลุ่มอายุ</li>
+        <li>ครอบคลุม <b>ทุกระยะวิ่ง</b> (80m ถึง 400m)</li>
+        <li>เลือกดู <b>รายเดือน</b> หรือ <b>All-time ตลอดกาล</b></li>
+        <li>🥇🥈🥉 พร้อมชื่อนักกีฬาและเวลาสถิติ</li>
+        <li>Admin กรอกสถิติ สมาชิก <b>เห็นผลทันที</b></li>
+        <li>กรองตามเดือน/ปีได้อิสระ</li>
+      </ul>
+      <div class="cbox cbg" style="margin-top:20px"><div class="cbi">🎯</div><div class="cbod"><h4>แรงจูงใจทุกเดือน</h4><p>รู้ว่าตัวเองอยู่อันดับไหน — ฝึกซ้อมเพื่อทำลาย PB และขึ้น Leaderboard!</p></div></div>
+    </div>
+    <div class="mock">
+      <div class="mb"><div class="md" style="background:#ff5f57"></div><div class="md" style="background:#febc2e"></div><div class="md" style="background:#28c840"></div><span class="mt2">🏆 Leaderboard — กลุ่ม 13-15 ปี</span></div>
+      <div class="mbody">
+        <div style="display:flex;gap:6px;margin-bottom:12px;font-size:11px;flex-wrap:wrap;">
+          <span style="background:rgba(0,201,167,.12);color:var(--teal);padding:3px 10px;border-radius:999px;font-family:'Kanit';font-weight:600;">รายเดือน</span>
+          <span style="background:rgba(255,255,255,.06);color:var(--muted);padding:3px 10px;border-radius:999px;font-family:'Kanit';">All-time</span>
+          <span style="color:var(--muted);">มีนาคม 2568</span>
+        </div>
+        <div style="font-family:'Kanit';font-size:10px;color:var(--muted);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">📏 400 เมตร</div>
+        <div class="lr"><div class="lrk">🥇</div><div class="lav" style="background:linear-gradient(135deg,var(--gold),var(--orange))">💎</div><div class="li"><div class="ln">น้องเพชร</div><div class="ls">โรงเรียน ก.</div></div><div class="ltm">01:02.35</div></div>
+        <div class="lr"><div class="lrk">🥈</div><div class="lav" style="background:linear-gradient(135deg,var(--teal),#0075ff)">🌟</div><div class="li"><div class="ln">น้องฟ้า</div><div class="ls">โรงเรียน ข.</div></div><div class="ltm">01:04.88</div></div>
+        <div class="lr"><div class="lrk">🥉</div><div class="lav" style="background:linear-gradient(135deg,var(--purple),var(--orange))">🎯</div><div class="li"><div class="ln">น้องพลอย</div><div class="ls">โรงเรียน ค.</div></div><div class="ltm">01:05.12</div></div>
+        <div style="margin-top:12px;font-family:'Kanit';font-size:10px;color:var(--muted);margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:1px;">📏 100 เมตร</div>
+        <div class="lr"><div class="lrk">🥇</div><div class="lav" style="background:linear-gradient(135deg,var(--teal),#0075ff)">🌟</div><div class="li"><div class="ln">น้องฟ้า</div><div class="ls">โรงเรียน ข.</div></div><div class="ltm">00:13.45</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ════ STATS ════ -->
+<section id="stats">
+<div class="band">
+<div style="max-width:1100px;margin:0 auto;padding:0 20px;">
+  <div class="stag ty">📊 สถิติวิ่งรายบุคคล</div>
+  <h2 class="stitle">ติดตามพัฒนาการ<br/>ทุกระยะ ทุกเดือน</h2>
+  <p class="sdesc" style="margin-bottom:56px">ตาราง 11 ระยะ เปรียบเทียบกับเดือนก่อน เช็ค Personal Best พร้อม Line Chart แสดงแนวโน้ม</p>
+  <div class="frow">
+    <div class="ft">
+      <ul class="fl">
+        <li>ตาราง <b>11 ระยะ</b>: 80m, 100m, 150m, 200m, 300m, 400m (และอื่นๆ)</li>
+        <li>🥇 <b>ไอคอนสีทอง</b> = ทำลาย Personal Best ใหม่!</li>
+        <li>🟡 <b>สีเหลือง</b> = ดีกว่าเดือนที่แล้ว</li>
+        <li>เปรียบเทียบ <b>เวลาปัจจุบัน vs เดือนก่อน</b></li>
+        <li>แสดง <b>Personal Best</b>ของแต่ละระยะ</li>
+        <li><b>Line Chart</b> ประวัติเวลาแต่ละระยะ (Chart.js)</li>
+        <li>เลือกดูตามเดือน/ปีได้</li>
+        <li>เปรียบเทียบกับ <b>Leaderboard กลุ่มอายุ</b></li>
+      </ul>
+    </div>
+    <div class="mock">
+      <div class="mb"><div class="md" style="background:#ff5f57"></div><div class="md" style="background:#febc2e"></div><div class="md" style="background:#28c840"></div><span class="mt2">สถิติวิ่ง — น้องเพชร มี.ค. 2568</span></div>
+      <div class="mbody">
+        <div class="sc2" style="margin-bottom:12px"><div class="sc"><div class="scv cy" style="font-size:1.1rem">01:02.35 🥇</div><div class="scl">Personal Best — 400m</div></div><div class="sc"><div class="scv cy">#1 🥇</div><div class="scl">อันดับกลุ่มอายุ 13-15</div></div></div>
+        <div style="font-size:10px;color:var(--muted);font-family:'Kanit';text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">สถิติประจำเดือน</div>
+        <div class="sr"><div class="sd">80m</div><div class="st cy">00:10.25</div><span class="chip chy">🥇 PB ใหม่!</span></div>
+        <div class="sr"><div class="sd">100m</div><div class="st">00:13.45</div><span style="font-size:10px;color:var(--teal)">↑ ดีกว่าเดิม</span></div>
+        <div class="sr"><div class="sd">200m</div><div class="st">00:28.90</div><span style="font-size:10px;color:var(--muted)">vs 00:29.10</span></div>
+        <div class="sr"><div class="sd">400m</div><div class="st cy">01:02.35</div><span class="chip chy">🥇 PB ใหม่!</span></div>
+        <div style="margin-top:12px;font-size:11px;color:var(--muted);margin-bottom:4px;font-family:'Kanit'">📈 แนวโน้มเวลา 400m (6 เดือน)</div>
+        <div class="chart">
+          <div class="cb" style="height:50%"></div><div class="cb" style="height:58%"></div><div class="cb" style="height:68%"></div><div class="cb" style="height:76%"></div><div class="cb" style="height:85%"></div><div class="cb hi" style="height:100%"></div>
+        </div>
+        <div class="cxl"><span>ต.ค.</span><span>พ.ย.</span><span>ธ.ค.</span><span>ม.ค.</span><span>ก.พ.</span><span style="color:var(--teal)">มี.ค. ✓</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+
+<!-- ════ SECURITY ════ -->
+<section id="security">
+<div class="wrap">
+  <div class="stag to">🔒 ความปลอดภัยของระบบ</div>
+  <h2 class="stitle">ระบบที่ปลอดภัย<br/>และไว้วางใจได้</h2>
+  <p class="sdesc">ออกแบบมาเพื่อปกป้องข้อมูลสมาชิกและการเงินของสโมสร ตรวจสอบได้ทุกขั้นตอน</p>
+  <div class="sfeat">
+    <div class="sfx"><div class="sfxi">🔐</div><div class="sfxt">Login ด้วยเบอร์โทร</div><div class="sfxd">ใช้เบอร์โทรศัพท์เป็น Username ง่าย จำได้ ไม่ต้องคิด Username ใหม่</div></div>
+    <div class="sfx"><div class="sfxi">🛡️</div><div class="sfxt">รหัสผ่านถูก Hash</div><div class="sfxd">เข้ารหัสด้วย Werkzeug Hash — Admin ดูรหัสจริงของสมาชิกไม่ได้เด็ดขาด</div></div>
+    <div class="sfx"><div class="sfxi">📋</div><div class="sfxt">Activity Log ครบถ้วน</div><div class="sfxd">ทุก Action ในระบบถูกบันทึก ตรวจสอบ Download ย้อนหลังได้ตลอด</div></div>
+    <div class="sfx"><div class="sfxi">✅</div><div class="sfxt">Approval System</div><div class="sfxd">ทุกรายการชำระเงินต้องผ่าน Admin อนุมัติก่อน ไม่มีการปรับยอดอัตโนมัติ</div></div>
+    <div class="sfx"><div class="sfxi">🔄</div><div class="sfxt">Reset Password ปลอดภัย</div><div class="sfxd">สมาชิกขอ Reset ผ่านระบบ Admin อนุมัติก่อนถึงเปลี่ยนได้</div></div>
+    <div class="sfx"><div class="sfxi">🚫</div><div class="sfxt">Role-based Access</div><div class="sfxd">Admin เห็นทุกอย่าง สมาชิกเห็นแค่ข้อมูลตัวเองและส่วนรวม แยก Permission ชัดเจน</div></div>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div style="font-size:2.4rem;margin-bottom:14px;">🏃‍♂️</div>
+  <div style="font-family:'Kanit',sans-serif;font-weight:700;font-size:1.15rem;color:var(--text);margin-bottom:10px;">Member Accounting — ชมรมกรีฑาฤทธิยะวรรณาลัย</div>
+  <p>พัฒนาโดย <strong style="color:var(--gold)">ทวีเดช ชวรัตนเดชากร</strong> · ใช้งานผ่าน <strong style="color:var(--gold)">Web Browser</strong> ทุกอุปกรณ์ · ฐานข้อมูล <strong style="color:var(--gold)">SQLite</strong></p>
+  <p style="margin-top:10px;font-size:12px;line-height:2;">
+    👑 Admin 13+ ฟีเจอร์ &nbsp;|&nbsp; 🌟 Member 10 ฟีเจอร์ &nbsp;|&nbsp; 📸 Social Profile (Post · Like · Comment · Notification · 10 Themes)<br/>
+    🏆 Leaderboard แยกกลุ่มอายุ &nbsp;|&nbsp; 📊 สถิติ 11 ระยะ + Chart &nbsp;|&nbsp; 🔒 Activity Log + Approval System
+  </p>
+</footer>
+</body>
+</html>
